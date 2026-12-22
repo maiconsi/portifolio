@@ -1,0 +1,301 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #ffffff;
+  --superficie: #f1f5f4;
+  --texto: #16211f;
+  --suave: #4d5c59;
+  --linha: #d3dcda;
+  --destaque: #0b6b5d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #111918;
+    --superficie: #1a2523;
+    --texto: #e7eeec;
+    --suave: #a7b7b3;
+    --linha: #31403d;
+    --destaque: #6fd0bd;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--destaque);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.largura {
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.pular {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  background: var(--destaque);
+  color: var(--fundo);
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+/* Cabeçalho */
+
+.topo {
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 0.5rem;
+}
+
+.marca {
+  padding-block: 0.5rem;
+  color: var(--texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.menu a {
+  display: block;
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+
+.marca:hover,
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* Seções */
+
+section {
+  padding-block: 3rem;
+}
+
+section + section {
+  border-top: 1px solid var(--linha);
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+.apresentacao {
+  padding-block: 3.5rem;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 3.75rem);
+  letter-spacing: -0.02em;
+}
+
+.cargo {
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: var(--destaque);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sobre {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+  margin-top: 1.75rem;
+}
+
+.botao {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--destaque);
+  color: var(--fundo);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao:hover {
+  text-decoration: underline;
+}
+
+/* Habilidades */
+
+.grupo {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1.25rem;
+}
+
+.grupo + .grupo {
+  border-top: 1px solid var(--linha);
+}
+
+.grupo ul {
+  display: grid;
+  gap: 0.4rem 2rem;
+}
+
+.detalhe {
+  display: block;
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+/* Projetos */
+
+.projeto {
+  max-width: 42rem;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border-radius: 0.5rem;
+}
+
+.projeto p {
+  margin-top: 0.5rem;
+}
+
+/* Contato */
+
+address {
+  font-style: normal;
+}
+
+.contatos {
+  display: grid;
+  gap: 1rem;
+}
+
+.contatos span {
+  display: block;
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+.contatos a {
+  display: inline-block;
+  padding-block: 0.15rem;
+}
+
+.rodape {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linha);
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 45rem) {
+  section {
+    padding-block: 4.5rem;
+  }
+
+  .apresentacao {
+    padding-block: 6rem;
+  }
+
+  .grupo {
+    grid-template-columns: 16rem 1fr;
+    align-items: baseline;
+    gap: 2rem;
+  }
+
+  .grupo ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Itens com detalhes ocupam a linha inteira. */
+  .grupo li:has(.detalhe) {
+    grid-column: 1 / -1;
+  }
+
+  .contatos {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
