@@ -1,0 +1,11 @@
+# Ignora tudo e libera só o que a imagem usa.
+# Assim .git, .env e qualquer arquivo novo ficam fora por padrão.
+*
+!nginx.conf
+!site/
+
+# Proteção extra, caso algo assim apareça dentro de site/
+**/.env*
+**/.git
+**/.DS_Store
+**/Thumbs.db
