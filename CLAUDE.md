@@ -10,9 +10,13 @@ O conteúdo do projeto (README, perfil, skills) é em português do Brasil; mant
 
 ## Estado atual
 
-O site existe em `site/` (`index.html` e `css/style.css`). Ainda não há Dockerfile, `compose.yaml` nem workflow, e não há etapa de build, lint ou teste. Quando forem adicionados, registre aqui os comandos reais.
+O site existe em `site/` (`index.html` e `css/style.css`). O container (`Dockerfile`, `nginx.conf`, `compose.yaml`) serve essa pasta com nginx, sem root, na porta 8080. O workflow `.github/workflows/pages.yml` valida o HTML com o htmlhint a cada push na `main` e, se passar, publica `site/` no GitHub Pages. Ainda não há testes. Quando forem adicionados, registre aqui os comandos reais.
 
 Para ver o site localmente: `python3 -m http.server 8000 --directory site` e abra http://localhost:8000.
+
+Para validar o HTML como na pipeline (exige Node.js): `npx --yes htmlhint@1.9.2 "site/**/*.html"`.
+
+Para rodar no container: `docker compose up -d --build` e abra http://localhost:8080; para encerrar, `docker compose down`. O site é copiado para a imagem, então refaça o build depois de alterar `site/`.
 
 ## Como as peças se encaixam
 
